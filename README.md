@@ -67,6 +67,10 @@ spctl -a -vvv -t open --context context:primary-signature titan-atlas-free_0.1.6
 
 Atlas Free is a beta under active development. Its independent release acceptance is still open. The release notes say what each build does and does not include, and the [Atlas Upgrades board](https://titanatlas.world/atlas/upgrades/) keeps the full engineering record.
 
+## PERFORMANCE
+
+The [TITAN Research site](https://research.titandigitalengineering.com/) is the source for performance comparisons and methodology. A research result is not a benchmark of these installers unless it names the exact build and workload. See the [Atlas technology page](https://titanatlas.world/tech/) for module capabilities and the dated build notes for availability.
+
 ## Feedback and bugs
 
 [Open an issue](https://github.com/WeAreTitans/atlas-free/issues/new/choose) using the beta feedback form. **Do not paste emails, passwords, tokens, account names or anything else personal into an issue.** Issues here are public.
