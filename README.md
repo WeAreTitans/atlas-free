@@ -8,14 +8,13 @@ This repository carries the Windows and macOS installers, the checksums for Wind
 | :--- | :--- | :--- | :--- |
 | Windows 10 or 11, 64-bit | 0.1.6 beta | `titan-atlas-free_0.1.6_windows-x64-setup.exe` (238.5 MB) | `e6ce05e57d57d03c815b11c519a2746e74ec0d963b9cb6862ac7fe79a0bf0d36` |
 | macOS 13 or later, Apple silicon | 0.1.6 beta | `titan-atlas-free_0.1.6_macos-arm64.dmg` (46.7 MB) | `fe041d09a2a3a0abcae948e40d42b54deaac0ff364d4740368ca204573828e25` |
-| Ubuntu 24.04 or later, 64-bit | 049.1 beta | [`atlas-twilight-linux-x64-public-2ab4263.tar`](https://titanatlas.world/downloads/ubuntu/atlas-twilight-linux-x64-public-2ab4263.tar) (46.4 MB) | `19be702fa5acc8bb2686c35a6736b96ae1965d29dd566d655dafcf5108b4cce2` |
-| Ubuntu installer script | 049.1 | [`atlas-install.sh`](https://titanatlas.world/downloads/ubuntu/atlas-install.sh) | `18053b5327e8d0e758b580455f461fc078eff02c394e9ed15b7c9e37779ba4eb` |
+| Ubuntu 24.04 or later, 64-bit | 0.1.6 beta | [`titan-atlas-free_0.1.6-2_amd64.deb`](https://titanatlas.world/downloads/ubuntu/titan-atlas-free_0.1.6-2_amd64.deb) (12.9 MB) | `3851cdb7d24d10dcc9fee9d7c606adf626f5a3a755e5032dc22201002f58e8b6` |
 
 **[Windows and macOS: download from the latest release →](https://github.com/WeAreTitans/atlas-free/releases/latest)**
 
-**[Ubuntu: download 049.1 from titanatlas.world →](https://titanatlas.world/downloads/)**
+**[Ubuntu: download Free 0.1.6 from titanatlas.world →](https://titanatlas.world/downloads/)**
 
-The Windows and macOS installers here are byte-identical to the ones at [titanatlas.world/downloads](https://titanatlas.world/downloads/). The Ubuntu 0.1.5 package in the November releases is an older build. Use 049.1 instead.
+The Windows and macOS installers here are byte-identical to the ones at [titanatlas.world/downloads](https://titanatlas.world/downloads/). The Ubuntu 0.1.5 package in the November releases is an older build. Use 0.1.6 instead.
 
 ## Install
 
@@ -23,18 +22,13 @@ The Windows and macOS installers here are byte-identical to the ones at [titanat
 
 **macOS:** open the disk image and drag **Titan.Atlas Free** to Applications. The disk image and the app are signed with Developer ID and notarized by Apple.
 
-**Ubuntu:** download the archive and `atlas-install.sh` into the same folder, open a terminal there and run:
+**Ubuntu:** download the package, open a terminal in the same folder and run:
 
 ```bash
-bash atlas-install.sh install \
-  atlas-twilight-linux-x64-public-2ab4263.tar \
-  19be702fa5acc8bb2686c35a6736b96ae1965d29dd566d655dafcf5108b4cce2 \
-  f355b0262b2c4912f7874ee6e246f43d46cec800f6cc04412099f45e6a87d86f
+sudo apt install ./titan-atlas-free_0.1.6-2_amd64.deb
 ```
 
-The first long number is the archive's checksum and the second is the Atlas program's. The installer refuses to continue if either one does not match. It installs for your user only and does not need `sudo`. Start Atlas with `~/.local/bin/titan-atlas-twilight`. To go back to the build you had before, close Atlas and run `bash atlas-install.sh rollback`.
-
-Atlas uses Ubuntu's own web view. If it does not start, run `sudo apt install libwebkit2gtk-4.1-0`. The Ubuntu archive is not signed yet.
+Ubuntu fetches anything else Atlas needs. The package is not signed yet, so check its checksum before you install it. To remove it, run `sudo apt remove titan-atlas-free`.
 
 ## Verify what you downloaded
 
@@ -54,10 +48,10 @@ On macOS:
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
-On Ubuntu, compare the result with the two Ubuntu rows in the table above:
+On Ubuntu, compare the result with the Ubuntu row in the table above:
 
 ```bash
-sha256sum atlas-twilight-linux-x64-public-2ab4263.tar atlas-install.sh
+sha256sum titan-atlas-free_0.1.6-2_amd64.deb
 ```
 
 On macOS you can also ask Gatekeeper directly. It should report `source=Notarized Developer ID`.
@@ -70,7 +64,7 @@ spctl -a -vvv -t open --context context:primary-signature titan-atlas-free_0.1.6
 
 - **Windows 0.1.6** is the first Windows beta, for Windows 10 and 11, 64-bit. It includes Gmail read and send through your own Google account, with the same test-user limit as macOS, and a Mail screen that uses the whole window.
 - **macOS 0.1.6** adds Gmail read and send through your own Google account. Google's app verification is still pending, so Connect Gmail works only for listed test users.
-- **Ubuntu 049.1** replaces 0.1.5. Its installer makes its own private folders, Atlas checks every installed file each time she starts, and your last version is kept so you can roll back. It includes Gmail read and send, with the same test-user limit. The app and its files carry the name Titan.Atlas Twilight Edition.
+- **Ubuntu 0.1.6** is the same version as Windows and macOS, with Gmail read and send under the same test-user limit. It replaces 0.1.5, and also 049.1, which was our Twilight edition listed here as Free by mistake. An installed 049.1 keeps working and stays separate from Free.
 - **All three** are local betas for one person, with the Home and Life experiences.
 
 Atlas Free is a beta under active development. Its independent release acceptance is still open. The release notes say what each build does and does not include, and the [Atlas Upgrades board](https://titanatlas.world/atlas/upgrades/) keeps the full engineering record.
